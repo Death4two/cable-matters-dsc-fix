@@ -1,4 +1,4 @@
-# VMM7100 DSC fix
+# Cable Matters DSC fix (VMM7100)
 
 Brings back missing DSC (4K high refresh rate) on DisplayPort to HDMI 2.1 adapters built on the
 Synaptics **VMM7100** chip, without unplugging anything.
