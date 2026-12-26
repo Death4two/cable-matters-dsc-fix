@@ -185,3 +185,5 @@ It only runs at sign-in. If DSC disappears later, for example after sleep, use `
 
 This is an unofficial project. It is not affiliated with Synaptics, Cable Matters or NVIDIA, and it
 contains none of their firmware or software. Use it at your own risk.
+
+Released under the [MIT License](LICENSE).
