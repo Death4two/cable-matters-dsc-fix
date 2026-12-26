@@ -82,15 +82,6 @@ sets the bits again. Only a chip restart reloads them.
 The two bits are independent, so one read can hide FEC while DSC still looks fine. The result is the
 same, because DSC cannot be used without FEC.
 
-### Why it behaves the way it does
-
-- **It looks random** because it depends on what is read first while the PC starts.
-- **Cold boots are the main trigger** because the adapter has lost power and forgotten the GPU. If it
-  keeps power through a restart, it still remembers the GPU and the bug cannot newly trigger.
-- **Restarting the driver does not help** because the wrong answer is stored in the adapter, not in
-  Windows.
-- **Replugging at the GPU end helps** because it restarts the adapter's chip.
-
 ### Evidence
 
 Captured on a real boot after a shutdown, with the NVIDIA driver loaded and the link trained:
@@ -132,33 +123,6 @@ black for a few seconds and DSC comes back. If it cannot tell which it is, it re
 
 It only runs at sign-in. If DSC disappears later, for example after sleep, use `Reset now.bat`.
 
-### Files
-
-| File | What it does |
-|---|---|
-| `Install at startup.bat` | Builds the program if needed and adds the startup task |
-| `Remove from startup.bat` | Removes the startup task |
-| `Reset now.bat` | Resets the adapter now, even if DSC is working |
-| `Check status.bat` | Shows the current state without resetting |
-| `Build.bat` | Rebuilds `DscReset.exe` |
-| `DscReset.cs` | Source code |
-| `Setup.ps1` | Creates or removes the scheduled task |
-
-`DscReset.exe` can also be run directly. It has no window and writes its results to `reset.log`.
-
-| Option | Action |
-|---|---|
-| none | Always reset |
-| `--if-needed` | Reset only if DSC or FEC is hidden (used by the startup task) |
-| `--status` | Report only |
-
-| Exit code | Meaning |
-|---|---|
-| 0 | Success, or no reset needed |
-| 1 | Failed, see `reset.log` |
-| 2 | Unknown option |
-| 3 | Reset done, but DSC is still missing or could not be checked |
-
 ### How it works
 
 1. Finds the adapter through NVIDIA's NVAPI by its Synaptics branch ID (`90-CC-24`). It stops if it
@@ -180,7 +144,7 @@ It only runs at sign-in. If DSC disappears later, for example after sleep, use `
 - It recognises Synaptics adapters in general, not the VMM7100 specifically. The register address was
   only checked on the VMM7100, so do not use it with other Synaptics hubs or adapters.
 - It relies on the AUX channel function in NVIDIA's NVAPI, so a driver update could break it.
-- It was developed with UAC turned off. If `Reset now.bat` or `Check status.bat` fails on your PC, try
+- If `Reset now.bat` or `Check status.bat` fails on your PC, try
   running it as administrator.
 
 This is an unofficial project. It is not affiliated with Synaptics, Cable Matters or NVIDIA, and it
