@@ -27,7 +27,7 @@ modes that need DSC are then missing or unusable.
 
 ### How to tell if you have this problem
 
-Run `Check status.bat` while DSC is missing. It only reads from the adapter and never resets it.
+You can tell either visually through  the output color format representing that of YCbCr422 instead of RGB forcing a limited dynamic range instead of a full one or by running `Check status.bat` while DSC is missing.
 
 | | DSC cap | FEC cap | DSC enable |
 |---|---|---|---|
@@ -106,17 +106,14 @@ This needs a firmware update from the adapter maker or Synaptics. While the sour
 firmware should return 0 **without** clearing the bits in `config[0x230]`, then report the real
 capabilities once the vendor ID has been written.
 
-## Workaround
-
-`DscReset.exe` restarts the adapter's chip over the DisplayPort cable. This has the same effect as
-replugging it.
-
 ### Install
 
-1. Download this repository and put the folder somewhere permanent. The startup task points to it.
-2. Run `Install at startup.bat`. It builds the program with the C# compiler included in Windows, then
+1. Run `Install at startup.bat`. It builds the program with the C# compiler included in Windows, then
    adds a scheduled task that needs administrator rights.
-3. Shut down, start the PC and sign in. Then check `reset.log`.
+2. Shut down, start the PC and sign in. 
+3. `DscReset.exe` restarts the adapter's chip over the DisplayPort cable. This has the same effect as
+replugging it.
+4. Then check `reset.log` to identify if the ta sk executed successfully.
 
 The task runs 10 seconds after sign-in. On a good boot it does nothing. On a bad boot the screen goes
 black for a few seconds and DSC comes back. If it cannot tell which it is, it resets.
