@@ -6,8 +6,12 @@ set "DIR=%~dp0"
 set "EXE=%~dp0DscReset.exe"
 set "TASK=Reset DSC adapter at sign-in"
 set "DO=%~1"
+set "ONCE=%~1"
+rem The administrator window is started with "menu" so it also returns to the menu.
+if /i "%~2"=="menu" set "ONCE="
 if defined DO goto run
 
+:menu
 echo.
 echo   1  Install: check the adapter at every sign-in
 echo   2  Remove from startup
@@ -50,7 +54,7 @@ goto end
 call :build || goto end
 echo Resetting the adapter, the screen will go black for a few seconds...
 start "" /wait "%EXE%"
-call :log 7
+call :log 6
 goto end
 
 :status
@@ -60,12 +64,11 @@ call :log 3
 goto end
 
 :end
-echo.
-pause
-exit /b
+if defined ONCE exit /b
+goto menu
 
 :elevate
-powershell -NoProfile -Command "$q=[char]34; Start-Process cmd.exe -Verb RunAs -ArgumentList ('/c '+$q+$q+$env:SELF+$q+' '+$env:DO+$q)"
+powershell -NoProfile -Command "$q=[char]34; Start-Process cmd.exe -Verb RunAs -ArgumentList ('/c '+$q+$q+$env:SELF+$q+' '+$env:DO+' menu'+$q)"
 exit /b
 
 :admin
