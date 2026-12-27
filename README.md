@@ -54,8 +54,6 @@ Before using DSC, the GPU reads two values from the adapter over the DisplayPort
 The GPU also writes its vendor ID (OUI) to DPCD `0x300`-`0x302`, so the adapter knows what it is
 connected to. For NVIDIA that is `00-04-4B`.
 
-### What goes wrong
-
 The firmware hides DSC and FEC from sources it has not identified yet. Instead of answering "no" just
 for now, it **clears its own enable bit**. In simplified form:
 
@@ -100,7 +98,7 @@ Nothing was replugged and the firmware was not changed.
 - The DSC (`0x60`) half has been found in the code, but only the FEC (`0x90`) half has been seen
   failing live.
 
-### The proper fix
+## Fix
 
 This needs a firmware update from the adapter maker or Synaptics. While the source is unknown, the
 firmware should return 0 **without** clearing the bits in `config[0x230]`, then report the real
